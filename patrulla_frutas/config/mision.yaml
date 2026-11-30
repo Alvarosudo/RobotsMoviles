@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------------------
+# Misión de patrulla de frutas
+#
+# Todas las coordenadas van en el frame 'map' y los yaw en GRADOS.
+# ¡OJO! Estas coordenadas son de ejemplo para el mundo de buscar_rojo (sala de
+# 30x30 m, el robot empieza en (-10, 10) mirando a -90º). Ajustadlas a vuestro
+# mapa: en rviz2 usad la herramienta "Publish Point" y mirad las coordenadas con
+#     ros2 topic echo /clicked_point
+# Un waypoint dentro de un obstáculo o pegado a una pared hará que Nav2 falle.
+# ---------------------------------------------------------------------------
+
+vueltas: 1          # 0 = patrullar indefinidamente
+
+# Waypoints de la ruta, en orden. En cada uno el robot se para mirando hacia
+# 'yaw' (hacia la "estantería") y comprueba que solo hay las frutas esperadas.
+ruta:
+  - nombre: estanteria_manzanas
+    x: -10.0
+    y: 5.0
+    yaw: 180.0
+    frutas_esperadas: [manzana]
+
+  - nombre: estanteria_platanos
+    x: -10.0
+    y: -4.0
+    yaw: 180.0
+    frutas_esperadas: [platano]
+
+  - nombre: estanteria_fruta_variada
+    x: -10.0
+    y: -9.0
+    yaw: -90.0
+    frutas_esperadas: [manzana, naranja]
+
+# Zona a la que hay que ir cuando una fruta aparece fuera de sitio.
+# Una fruta sin zona se registra como 'sin_zona' y se ignora.
+zonas:
+  manzana: {x: -5.0, y: 8.0,  yaw: 0.0}
+  platano: {x: -5.0, y: -6.0, yaw: 0.0}
+  naranja: {x: -5.0, y: 2.0,  yaw: 0.0}
+
+# Solo las usa el nodo detector_simulado (para probar sin YOLO en mvsim).
+# Son las frutas que "hay" en el mundo. Se ven si están a menos de
+# 'distancia_max' y dentro del campo de visión delante del robot.
+frutas_simuladas:
+  # estantería de manzanas: una manzana (bien) y un plátano (INTRUSO)
+  - {fruta: manzana, x: -11.5, y: 5.0}
+  - {fruta: platano, x: -11.5, y: 5.5}
+  # estantería de plátanos: todo en orden
+  - {fruta: platano, x: -11.5, y: -4.0}
+  # fruta variada: manzana y naranja (bien) y un plátano (INTRUSO)
+  - {fruta: manzana, x: -10.3, y: -10.5}
+  - {fruta: naranja, x: -9.7,  y: -10.5}
+  - {fruta: platano, x: -10.0, y: -10.6}
