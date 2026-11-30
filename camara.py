@@ -1,7 +1,7 @@
 import cv2
 from ultralytics import YOLO
 
-model = YOLO("best.pt")
+model = YOLO("Version3.pt")
 cap = cv2.VideoCapture(0)
 
 while cap.isOpened():
