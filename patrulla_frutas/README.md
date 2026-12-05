@@ -245,6 +245,48 @@ ros2 run yasmin_viewer yasmin_viewer_node
 
 Con la misión de ejemplo el robot debería encontrar un plátano intruso en la primera estantería y otro en la tercera, ir a la zona de los plátanos y volver cada vez.
 
+### Probar la navegación con el mapa del laboratorio
+
+Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
+
+1. **Arranca el mundo en MVSim.** El simulador publica `/clock` y AMCL se encarga de la localización.
+
+   ```bash
+   source activate.sh
+   ros2 launch mvsim launch_world.launch.py \
+     world_file:="$PWD/patrulla_frutas/worlds/laboratorio.world.xml" \
+     do_fake_localization:=false disable_sim_time_clock:=false use_rviz:=false
+   ```
+
+2. **Arranca Nav2** con el mapa del laboratorio y el tiempo de simulación.
+
+   ```bash
+   source activate.sh
+   ros2 launch nav2_bringup bringup_launch.py \
+     map:="$PWD/patrulla_frutas/maps/mimapa.yaml" \
+     params_file:="$PWD/patrulla_frutas/config/nav2.yaml" \
+     use_sim_time:=true
+   ```
+
+3. **Abre RViz y configura las visualizaciones.**
+
+   ```bash
+   source activate.sh
+   rviz2 --ros-args -p use_sim_time:=true
+   ```
+
+   En **Global Options**, pon **Fixed Frame** en `map`. Añade el display **Map** desde **By topic → /map** y cambia **Topic → Durability Policy** a **Transient Local** para recibir el mapa aunque se haya publicado antes de abrir RViz.
+
+   Pulsa **2D Pose Estimate**, haz clic donde aparece el robot en MVSim y arrastra la flecha hacia donde mira. Con la pose inicial, AMCL empieza a publicar la transformación `map → odom`.
+
+   | Qué quieres ver | Display y tópico | Ajustes |
+   |---|---|---|
+   | Pose estimada e incertidumbre | **By topic → /amcl_pose → PoseWithCovariance** | **Durability Policy** = **Transient Local** |
+   | Nube de partículas | **By display type → nav2_rviz_plugins → ParticleCloud**, tópico `/particle_cloud` | **Reliability** = **Best Effort**, **Durability** = **Volatile** |
+   | Ruta calculada por Nav2 | **By topic → /plan → Path** | Aparece cuando Nav2 calcula una ruta |
+
+   Si la nube de partículas tarda en aparecer, mueve un poco el robot en el simulador para que AMCL actualice la estimación.
+
 ### Probar con YOLO
 
 En simulación: `capacidades.launch.py` sin `simulado:=true` (el mundo de mvsim no tiene frutas reconocibles, así que no detectará nada, pero sirve para comprobar que el nodo arranca y publica `''`). Para probar YOLO de verdad, en el **Turtlebot real** o con una webcam:
