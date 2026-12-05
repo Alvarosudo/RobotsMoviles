@@ -2,9 +2,9 @@
 # Misión de patrulla de frutas
 #
 # Todas las coordenadas van en el frame 'map' y los yaw en GRADOS.
-# ¡OJO! Estas coordenadas son de ejemplo para el mundo de buscar_rojo (sala de
-# 30x30 m, el robot empieza en (-10, 10) mirando a -90º). Ajustadlas a vuestro
-# mapa: en rviz2 usad la herramienta "Publish Point" y mirad las coordenadas con
+# La estantería de manzanas está configurada para el mapa del laboratorio.
+# Las otras estanterías y zonas conservan las coordenadas de ejemplo de
+# buscar_rojo. Para adaptarlas, usad "Publish Point" en RViz y consultad
 #     ros2 topic echo /clicked_point
 # Un waypoint dentro de un obstáculo o pegado a una pared hará que Nav2 falle.
 # ---------------------------------------------------------------------------
@@ -15,9 +15,9 @@ vueltas: 1          # 0 = patrullar indefinidamente
 # 'yaw' (hacia la "estantería") y comprueba que solo hay las frutas esperadas.
 ruta:
   - nombre: estanteria_manzanas
-    x: -10.0
-    y: 5.0
-    yaw: 180.0
+    x: 1.79522
+    y: -0.253714
+    yaw: -129.50
     frutas_esperadas: [manzana]
 
   - nombre: estanteria_platanos
@@ -44,8 +44,8 @@ zonas:
 # 'distancia_max' y dentro del campo de visión delante del robot.
 frutas_simuladas:
   # estantería de manzanas: una manzana (bien) y un plátano (INTRUSO)
-  - {fruta: manzana, x: -11.5, y: 5.0}
-  - {fruta: platano, x: -11.5, y: 5.5}
+  - {fruta: manzana, x: 1.0, y: -1.2}
+  - {fruta: platano, x: 0.75, y: -1.4}
   # estantería de plátanos: todo en orden
   - {fruta: platano, x: -11.5, y: -4.0}
   # fruta variada: manzana y naranja (bien) y un plátano (INTRUSO)

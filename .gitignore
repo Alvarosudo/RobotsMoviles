@@ -1,1 +1,16 @@
+# Entorno virtual
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# ROS 2
+build/
+install/
+log/
+
+# Resultados de entrenamiento YOLO
 runs/

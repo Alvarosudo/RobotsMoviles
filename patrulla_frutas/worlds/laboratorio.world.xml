@@ -1,0 +1,46 @@
+<mvsim_world version="1.0">
+    <gui>
+        <ortho>false</ortho>
+        <cam_distance>5</cam_distance>
+        <follow_vehicle>turtlebot</follow_vehicle>
+    </gui>
+
+    <element class="occupancy_grid">
+        <file>../maps/mimapa.pgm</file>
+        <resolution>0.05</resolution>
+        <!-- Origen de mimapa.yaml expresado en píxeles desde la esquina inferior izquierda. -->
+        <centerpixel_x>67.2</centerpixel_x>
+        <centerpixel_y>216</centerpixel_y>
+    </element>
+
+    <!-- Geometría de colisión sencilla y malla visual del TurtleBot3 Burger. -->
+    <vehicle name="turtlebot">
+        <init_pose>6.0 5.0 0</init_pose>
+        <dynamics class="differential">
+            <l_wheel pos="0 0.08" mass="0.1" width="0.03" diameter="0.066"/>
+            <r_wheel pos="0 -0.08" mass="0.1" width="0.03" diameter="0.066"/>
+            <chassis mass="1.0" zmin="0.03" zmax="0.19">
+                <shape>
+                    <pt>-0.10 -0.10</pt>
+                    <pt>0.10 -0.10</pt>
+                    <pt>0.10 0.10</pt>
+                    <pt>-0.10 0.10</pt>
+                </shape>
+            </chassis>
+            <controller class="twist_ideal"/>
+        </dynamics>
+        <visual>
+            <model_uri>https://mrpt.github.io/mvsim-models/turtlebot3.zip/turtlebot3/burger_base.dae</model_uri>
+            <model_roll>90.0</model_roll>
+            <model_scale>0.001</model_scale>
+        </visual>
+        <sensor class="laser" name="laser1">
+            <pose_3d>0 0 0.17 0 0 0</pose_3d>
+            <fov_degrees>360</fov_degrees>
+            <nrays>360</nrays>
+            <sensor_period>0.1</sensor_period>
+            <max_range>12</max_range>
+            <raytrace_3d>false</raytrace_3d>
+        </sensor>
+    </vehicle>
+</mvsim_world>

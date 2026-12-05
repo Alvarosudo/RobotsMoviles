@@ -56,7 +56,7 @@ def test_mision_del_paquete_es_valida():
     m = cargar_mision(MISION)
     assert len(m['ruta']) >= 1
     assert frutas_sin_zona(m) == set()
-    assert math.isclose(m['ruta'][0]['yaw'], math.pi)   # 180º -> radianes
+    assert math.isclose(m['ruta'][0]['yaw'], math.radians(-129.50))
 
 
 def test_mision_sin_ruta():
