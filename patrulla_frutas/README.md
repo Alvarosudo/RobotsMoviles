@@ -272,7 +272,7 @@ Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
 
    ```bash
    source activate.sh
-   rviz2 --ros-args -p use_sim_time:=true
+   rviz2
    ```
 
    En **Global Options**, pon **Fixed Frame** en `map`. Añade el display **Map** desde **By topic → /map** y cambia **Topic → Durability Policy** a **Transient Local** para recibir el mapa aunque se haya publicado antes de abrir RViz.
