@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# Misión de patrulla de frutas
+#
+# Todas las coordenadas van en el frame 'map' y los yaw en GRADOS.
+# ¡OJO! Estas coordenadas son de ejemplo para el mundo de buscar_rojo (sala de
+# 30x30 m, el robot empieza en (-10, 10) mirando a -90º). Ajustadlas a vuestro
+# mapa: en rviz2 usad la herramienta "Publish Point" y mirad las coordenadas con
+#     ros2 topic echo /clicked_point
+# Un waypoint dentro de un obstáculo o pegado a una pared hará que Nav2 falle.
+# ---------------------------------------------------------------------------
+
+vueltas: 1          # 0 = patrullar indefinidamente
+reponer: true       # tras el PRIMER barrido, reponer (simulado) lo que falte en las cestas
+
+# Waypoints de la ruta (cestas), en orden. En cada uno el robot se para mirando
+# hacia 'yaw', cuenta las frutas y comprueba que solo hay las esperadas.
+#
+# frutas_esperadas admite dos formas:
+#   frutas_esperadas: [manzana, naranja]          -> solo qué frutas van aquí
+#   frutas_esperadas: {manzana: 5, naranja: 3}    -> y cuántas DEBERÍA haber como mínimo.
+#                                                    Si hay menos, se repone.
+ruta:
+  - nombre: estanteria_manzanas
+    x: -10.0
+    y: 5.0
+    yaw: 180.0
+    frutas_esperadas:
+      manzana: 5
+
+  - nombre: estanteria_platanos
+    x: -10.0
+    y: -4.0
+    yaw: 180.0
+    frutas_esperadas:
+      platano: 4
+
+  - nombre: estanteria_fruta_variada
+    x: -10.0
+    y: -9.0
+    yaw: -90.0
+    frutas_esperadas:
+      manzana: 2
+      naranja: 3
+
+# Zona de cada fruta. Sirve para dos cosas:
+#   * si una fruta aparece fuera de sitio, el robot va a su zona (y vuelve);
+#   * es el ALMACÉN de donde se "recogen" las frutas para reponer.
+# Una fruta sin zona se registra como 'sin zona' y no se puede reponer.
+zonas:
+  manzana: {x: -5.0, y: 8.0,  yaw: 0.0}
+  platano: {x: -5.0, y: -6.0, yaw: 0.0}
+  naranja: {x: -5.0, y: 2.0,  yaw: 0.0}
+
+# Solo las usa el nodo detector_simulado (para probar sin YOLO en mvsim).
+# Son las frutas que "hay" en el mundo (cantidad por defecto: 1). Se ven si
+# están a menos de 'distancia_max' y dentro del campo de visión del robot.
+frutas_simuladas:
+  # estantería de manzanas: 3 manzanas (FALTAN 2) y un plátano (INTRUSO)
+  - {fruta: manzana, x: -11.5, y: 5.0, cantidad: 3}
+  - {fruta: platano, x: -11.5, y: 5.5}
+  # estantería de plátanos: 4 plátanos, todo en orden
+  - {fruta: platano, x: -11.5, y: -4.0, cantidad: 4}
+  # fruta variada: 2 manzanas (bien), 1 naranja (FALTAN 2) y un plátano (INTRUSO)
+  - {fruta: manzana, x: -10.3, y: -10.5, cantidad: 2}
+  - {fruta: naranja, x: -9.7,  y: -10.5, cantidad: 1}
+  - {fruta: platano, x: -10.0, y: -10.6}
