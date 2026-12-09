@@ -1,0 +1,44 @@
+# Mediciones aproximadas en el marco map. Coordenadas en metros.
+# El frontal indica el lado confirmado donde se colocarán las frutas.
+# Las poses registran los goals de RViz, pendientes de ajustar para ver
+# toda la franja del frontal, incluidos sus extremos y algo de profundidad.
+mapa: mimapa.yaml
+grafica: estanterias_mimapa.png
+estanterias:
+  - id: 1
+    esquinas:
+      A: [0.809089, -0.395039]
+      B: [1.779080, -1.044091]
+      C: [0.543428, -2.715593]
+      D: [-0.222645, -1.809181]
+    frontal: [A, B]
+    punto_aproximado: [1.051792, -1.157070]
+    goal_rviz: {x: 1.58413, y: -0.713963, yaw_rad: -2.32704}
+  - id: 2
+    esquinas:
+      A: [3.046526, -1.455459]
+      B: [2.387727, -2.590022]
+      C: [3.240129, -3.337813]
+      D: [4.307474, -2.177941]
+    frontal: [B, C]
+    punto_aproximado: [2.796171, -3.254601]
+    goal_rviz: {x: 2.64377, y: -3.26185, yaw_rad: 0.896484}
+  - id: 3
+    # Los clics llegaron en zigzag. El perímetro se recorre A-B-D-C.
+    esquinas:
+      A: [4.838528, -4.167317]
+      B: [5.898950, -4.873102]
+      C: [5.862559, -2.915267]
+      D: [6.981719, -3.462377]
+    frontal: [A, C]
+    punto_aproximado: [5.251641, -4.341921]
+    goal_rviz: {x: 5.00947, y: -4.09039, yaw_rad: 0.481677}
+  - id: 4
+    esquinas:
+      A: [0.590085, -3.887951]
+      B: [1.758184, -4.611654]
+      C: [1.131608, -5.776171]
+      D: [-0.561304, -5.111463]
+    frontal: [A, B]
+    punto_aproximado: [1.347841, -4.360951]
+    goal_rviz: {x: 1.18146, y: -3.73116, yaw_rad: -2.06637}
