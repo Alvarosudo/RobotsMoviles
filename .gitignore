@@ -14,3 +14,6 @@ log/
 
 # Resultados de entrenamiento YOLO
 runs/
+
+# Copias locales de entregas ya integradas
+/archivos_locales/

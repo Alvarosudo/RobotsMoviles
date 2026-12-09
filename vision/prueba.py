@@ -1,7 +1,9 @@
+from pathlib import Path
+
 from ultralytics import YOLO
 
 # Cargar el modelo YOLOv8 preentrenado
-model = YOLO('Version3.pt')
+model = YOLO(str(Path(__file__).resolve().parent / "modelos" / "Version3.pt"))
 
 # Run inference on the source 
 # La opción iou cuanto mayor es más bounding boxes genera, en 0.9 se generan muchísimas

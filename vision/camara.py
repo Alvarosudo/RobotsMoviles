@@ -1,7 +1,9 @@
+from pathlib import Path
+
 import cv2
 from ultralytics import YOLO
 
-model = YOLO("Version3.pt")
+model = YOLO(str(Path(__file__).resolve().parent / "modelos" / "Version3.pt"))
 cap = cv2.VideoCapture(0)
 
 while cap.isOpened():

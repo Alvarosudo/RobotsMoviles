@@ -21,6 +21,23 @@ El paquete sigue la misma estructura que `buscar_rojo`: cada nodo hace **una sol
 
 ---
 
+## Ejecutar esta variante
+
+Desde la raíz del repositorio, prepara primero las dependencias con `./setup.sh`. Abre una terminal nueva y compila la v2 en un workspace independiente para seleccionar la implementación correcta de `patrulla_frutas`:
+
+```bash
+raiz="$PWD"
+source "$raiz/.venv/bin/activate"
+source /opt/ros/jazzy/setup.bash
+mkdir -p build/workspace_v2
+cd build/workspace_v2
+colcon build --symlink-install --base-paths "$raiz/variantes/patrulla_frutas_v2"
+source install/setup.bash
+ros2 pkg prefix patrulla_frutas
+```
+
+En cada terminal adicional, desde la raíz, ejecuta `source activate.sh` y después `source build/workspace_v2/install/setup.bash`. Con Nav2 y AMCL activos, lanza `ros2 launch patrulla_frutas capacidades.launch.py simulado:=true` y en otra terminal `ros2 run patrulla_frutas fsm_yasmin` o `ros2 run patrulla_frutas bt_pytrees`. Ajusta la misión de esta variante al mapa utilizado antes de enviar el robot. Las secciones siguientes describen el inventario, la reposición y las pruebas.
+
 ## 1. Arquitectura
 
 ```mermaid
@@ -61,7 +78,7 @@ Decisiones de diseño en las que conviene fijarse:
 **Toda la lógica que no depende de ROS está en `logica.py`** y tiene tests con pytest (`test/test_logica.py`). Se pueden ejecutar en cualquier ordenador, sin simulador:
 
 ```bash
-cd patrulla_frutas && python3 -m pytest test/ -v
+cd variantes/patrulla_frutas_v2 && python3 -m pytest test/ -v
 ```
 
 ### 1.1. Cada nodo se prueba por separado
@@ -322,27 +339,6 @@ Ideas para ampliar:
 ---
 
 ## Apéndice: poner el código en marcha
-
-### Instalación
-
-```bash
-# Dependencias ROS (además de mvsim y Nav2 de la práctica 2)
-sudo apt install ros-jazzy-nav2-simple-commander ros-jazzy-py-trees-ros ros-jazzy-cv-bridge \
-                 ros-jazzy-yasmin ros-jazzy-yasmin-ros ros-jazzy-yasmin-viewer
-
-# YOLO (solo para detector_frutas). En Ubuntu 24.04 pip pide --break-system-packages.
-# Forzad numpy < 2: cv_bridge de jazzy está compilado con numpy 1.x.
-pip install ultralytics "numpy<2" --break-system-packages
-# La primera vez que se ejecute, ultralytics descargará yolov8n.pt (6 MB).
-
-# Compilar
-cd VUESTRO_WORKSPACE/src
-cp -r /ruta/a/patrulla_frutas .
-cd .. && colcon build --symlink-install --packages-select patrulla_frutas
-source install/setup.bash
-```
-
-> Si `import cv2` da problemas después de instalar ultralytics (choque entre el OpenCV de pip y el del sistema), desinstalad el de pip: `pip uninstall opencv-python --break-system-packages` y dejad solo `python3-opencv`.
 
 ### Probar en simulación (sin YOLO)
 

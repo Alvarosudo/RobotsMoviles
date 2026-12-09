@@ -8,3 +8,19 @@ El operador elige una cesta mostrando los dedos ante la cámara. El robot navega
 4. `nodo_yolo.py` usa `best.pt` por defecto y publica los tipos de fruta detectados en `/frutas_detectadas`. Al llegar, el coordinador recoge detecciones durante tres segundos y publica en `/alerta_cesta` si solo vio la fruta esperada, si encontró otras o si no detectó ninguna.
 
 La entrega incluye el mapa de ocupación (`mimapa.yaml` y `mimapa.pgm`), el modelo de manos `hand_landmarker.task` y los pesos de YOLO `best.pt` y `yolo11s.pt`. El coordinador requiere una instalación de Nav2 y AMCL ya en marcha.
+
+## Ejecución
+
+Arranca Nav2 y AMCL con el mapa de la práctica y revisa que la pose inicial y los destinos de `waypoints.json` correspondan al escenario. Estos scripts requieren ROS 2, cv_bridge, OpenCV, Ultralytics y MediaPipe con la API Tasks. Desde la raíz, ejecuta `source activate.sh` en cada terminal. Si falta MediaPipe en ese entorno, instálalo con `uv pip install mediapipe`.
+
+Ejecuta cada línea en una terminal independiente:
+
+```bash
+python hito1/camara_portatil.py
+python hito1/nodo_yolo.py
+python hito1/nodo_gestos.py
+python hito1/coordinador.py
+ros2 topic echo /alerta_cesta
+```
+
+El primer nodo proporciona imágenes para las pruebas con webcam. Si la cámara del robot ya publica imágenes, configura los dos detectores con `--ros-args -p image_topic:=/nombre/del/topic`. Muestra uno, dos o tres dedos para iniciar la inspección.
