@@ -263,7 +263,7 @@ Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
    ```bash
    source activate.sh
    ros2 launch nav2_bringup bringup_launch.py \
-     map:="$PWD/patrulla_frutas/maps/mimapa.yaml" \
+     map:="$PWD/patrulla_frutas/maps/mapaclaselimpio.yaml" \
      params_file:="$PWD/patrulla_frutas/config/nav2.yaml" \
      use_sim_time:=true
    ```
@@ -277,7 +277,7 @@ Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
 
    En **Global Options**, pon **Fixed Frame** en `map`. Añade el display **Map** desde **By topic → /map** y cambia **Topic → Durability Policy** a **Transient Local** para recibir el mapa aunque se haya publicado antes de abrir RViz.
 
-   Pulsa **2D Pose Estimate**, haz clic donde aparece el robot en MVSim y arrastra la flecha hacia donde mira. Con la pose inicial, AMCL empieza a publicar la transformación `map → odom`.
+   Pulsa **2D Pose Estimate** y marca la pose inicial del robot en el mapa, `(2.0, 2.0)`, con la flecha hacia el eje `+X`. Con la pose inicial, AMCL empieza a publicar la transformación `map → odom`.
 
    | Qué quieres ver | Display y tópico | Ajustes |
    |---|---|---|
@@ -286,6 +286,35 @@ Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
    | Ruta calculada por Nav2 | **By topic → /plan → Path** | Aparece cuando Nav2 calcula una ruta |
 
    Si la nube de partículas tarda en aparecer, mueve un poco el robot en el simulador para que AMCL actualice la estimación.
+
+### Arrancar la navegación en el TurtleBot del laboratorio
+
+Ejecuta estos pasos en orden, cada uno en una sesión SSH distinta abierta en el TurtleBot. Deja las sesiones abiertas. En el robot, `mapaclaselimpio.yaml` y `mapaclaselimpio.pgm` deben estar juntos en `~/Documentos`.
+
+1. **Arranca la base Kobuki y la cámara Astra.**
+
+   ```bash
+   ros2 launch kobuki kobuki.launch.py astra:=true
+   ```
+
+2. **Arranca el láser.**
+
+   ```bash
+   ros2 launch urg_node2 urg_node2.launch.py scan_topic_name:=scan_filtered
+   ```
+
+3. **Publica la transformación estática entre la base y el láser.**
+
+   ```bash
+   ros2 run tf2_ros static_transform_publisher 0 0 0 1 0 0 0 base_link laser
+   ```
+
+4. **Arranca la navegación con el mapa del laboratorio.**
+
+   ```bash
+   cd ~/Documentos
+   ros2 launch kobuki-mod navigation-mod.launch.py map:=mapaclaselimpio.yaml rviz:=false
+   ```
 
 ### Probar con YOLO
 
