@@ -263,7 +263,7 @@ Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
    ```bash
    source activate.sh
    ros2 launch nav2_bringup bringup_launch.py \
-     map:="$PWD/patrulla_frutas/maps/mapaclaselimpio.yaml" \
+     map:="$PWD/patrulla_frutas/maps/mimapa.yaml" \
      params_file:="$PWD/patrulla_frutas/config/nav2.yaml" \
      use_sim_time:=true
    ```
@@ -277,7 +277,7 @@ Ejecuta cada bloque en una terminal distinta, desde la raíz del repositorio.
 
    En **Global Options**, pon **Fixed Frame** en `map`. Añade el display **Map** desde **By topic → /map** y cambia **Topic → Durability Policy** a **Transient Local** para recibir el mapa aunque se haya publicado antes de abrir RViz.
 
-   Pulsa **2D Pose Estimate** y marca la pose inicial del robot en el mapa, `(2.0, 2.0)`, con la flecha hacia el eje `+X`. Con la pose inicial, AMCL empieza a publicar la transformación `map → odom`.
+   Pulsa **2D Pose Estimate** y marca la pose inicial del robot en el mapa, `(6.0, 5.0)`, con la flecha hacia el eje `+X`. Con la pose inicial, AMCL empieza a publicar la transformación `map → odom`.
 
    | Qué quieres ver | Display y tópico | Ajustes |
    |---|---|---|
